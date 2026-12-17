@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · PriceWatch</title>
+  <meta name="description" content="Indian stock market tracker and price alerts for NSE and BSE">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1524">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PriceWatch">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="assets/vendor/lucide.min.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <a class="sr-only" href="#content">Skip to content</a>
+  <div class="app">
+    <aside id="sidebar"></aside>
+    <main>
+      <header id="topbar"></header>
+      <div class="content" id="content">
+        <div class="page-head">
+          <div><h1>Today’s market</h1><p id="dash-sub">Prices, your alerts and what the monitor is doing, in one place.</p></div>
+          <a class="btn btn-primary" href="alerts.html"><i data-lucide="bell-plus"></i> New price alert</a>
+        </div>
+        <div class="dash">
+          <div class="dash-main">
+            <section class="panel" aria-labelledby="watching-h">
+              <div class="panel-head"><h2 id="watching-h">Watching for you</h2><span class="sub" id="watching-sub"></span></div>
+              <div class="watching-list" id="watching"><div class="panel-body"><div class="skeleton"></div></div></div>
+            </section>
+            <section class="panel" aria-labelledby="idx-h">
+              <div class="panel-head"><h2 id="idx-h">Market indices</h2><span class="sub" id="idx-sub"></span></div>
+              <div class="index-board" id="index-board"><div class="panel-body"><div class="skeleton"></div></div></div>
+            </section>
+            <section class="panel" aria-labelledby="movers-h">
+              <div class="panel-head"><h2 id="movers-h">Top movers on NSE</h2><span class="sub" id="movers-sub"></span></div>
+              <div class="movers-tabs"><div class="seg" id="movers-seg" role="group" aria-label="Movers">
+                <button type="button" data-kind="gainers" aria-pressed="true">Top gainers</button>
+                <button type="button" data-kind="losers" aria-pressed="false">Top losers</button>
+                <button type="button" data-kind="active" aria-pressed="false">Most active</button></div></div>
+              <div class="table-wrap" id="movers"></div>
+            </section>
+          </div>
+          <div class="dash-side">
+            <section class="panel" aria-labelledby="trig-h">
+              <div class="panel-head"><h2 id="trig-h">Recent triggers</h2><a class="sub" href="notifications.html">History</a></div>
+              <div id="triggers"></div>
+            </section>
+            <section class="panel" aria-labelledby="health-h">
+              <div class="panel-head"><h2 id="health-h">Monitor and data</h2></div>
+              <div class="panel-body"><dl class="health-list" id="health"></dl></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

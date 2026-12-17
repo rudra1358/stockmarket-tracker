@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · PriceWatch</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1524">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PriceWatch">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="js/sound.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body>
+  <div class="login-page">
+    <form class="panel login-box" id="login-form">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 22 L11 14 L17 19 L29 7" /><path d="M3 26 H29" class="brand-line"/></svg></span>
+        <span class="brand-text"><span>Price<b>Watch</b></span><small>NSE &amp; BSE price alerts</small></span></div>
+      <div class="field"><label for="pw">Password</label><input class="input" id="pw" type="password" autocomplete="current-password" required></div>
+      <p class="hint" style="margin-top:8px">The <code>APP_PASSWORD</code> you set on the server.</p>
+      <p class="warn-text" id="err" role="alert" style="font-size:var(--fs-sm)"></p>
+      <button class="btn btn-primary btn-lg" style="width:100%" type="submit">Log in</button>
+    </form>
+  </div>
+</body>
+</html>

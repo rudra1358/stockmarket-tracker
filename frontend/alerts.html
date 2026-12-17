@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Price alerts · PriceWatch</title>
+  <meta name="description" content="Indian stock market tracker and price alerts for NSE and BSE">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1524">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PriceWatch">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="assets/vendor/lucide.min.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/alerts.js" defer></script>
+</head>
+<body data-page="alerts">
+  <a class="sr-only" href="#content">Skip to content</a>
+  <div class="app">
+    <aside id="sidebar"></aside>
+    <main>
+      <header id="topbar"></header>
+      <div class="content" id="content">
+        <div class="page-head">
+          <div><h1>Price alerts</h1><p>Set a target and choose how to be told. The server keeps checking even when this page, your browser or your computer is closed.</p></div>
+        </div>
+        <div class="alerts-layout">
+          <section class="panel" aria-labelledby="form-h">
+            <div class="panel-head"><h2 id="form-h">New alert</h2><button class="btn btn-sm btn-ghost" id="form-cancel" type="button" hidden>Cancel edit</button></div>
+            <form class="panel-body alert-form" id="alert-form" novalidate></form>
+          </section>
+          <div class="settings-stack">
+            <section class="panel" aria-labelledby="list-h">
+              <div class="panel-head"><h2 id="list-h">My alerts</h2><span class="sub" id="list-sub"></span></div>
+              <div class="status-filter"><div class="seg" id="st-seg" role="group" aria-label="Filter by status">
+                <button type="button" data-st="" aria-pressed="true">All</button>
+                <button type="button" data-st="active" aria-pressed="false">Active</button>
+                <button type="button" data-st="paused" aria-pressed="false">Paused</button>
+                <button type="button" data-st="triggered" aria-pressed="false">Triggered</button></div>
+                <button class="btn btn-sm" id="ack-all" type="button"><i data-lucide="check-check"></i> Acknowledge all</button></div>
+              <div class="table-wrap" id="alert-list"></div>
+            </section>
+            <section class="panel" aria-labelledby="th-h">
+              <div class="panel-head"><h2 id="th-h">Triggered alerts</h2><span class="sub">Every time a target was hit</span></div>
+              <div class="table-wrap" id="trigger-list"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

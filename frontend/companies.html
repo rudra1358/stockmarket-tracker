@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All companies · PriceWatch</title>
+  <meta name="description" content="Indian stock market tracker and price alerts for NSE and BSE">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1524">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PriceWatch">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="assets/vendor/lucide.min.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/companies.js" defer></script>
+</head>
+<body data-page="companies">
+  <a class="sr-only" href="#content">Skip to content</a>
+  <div class="app">
+    <aside id="sidebar"></aside>
+    <main>
+      <header id="topbar"></header>
+      <div class="content" id="content">
+        <div class="page-head">
+          <div><h1>All listed companies</h1><p>Every equity listed on NSE and BSE, refreshed weekly from the exchanges’ own lists.</p></div>
+        </div>
+        <div id="universe-notice"></div>
+        <section class="panel">
+          <div class="toolbar">
+            <input class="input grow" id="f-q" type="search" placeholder="Filter by name, NSE symbol or BSE code" aria-label="Filter companies">
+            <select class="input" id="f-sector" aria-label="Sector"><option value="">All sectors</option></select>
+            <select class="input" id="f-exchange" aria-label="Exchange"><option value="">NSE and BSE</option><option value="NSE">Listed on NSE</option><option value="BSE">Listed on BSE</option></select>
+            <div class="seg" id="f-view" role="group" aria-label="View">
+              <button type="button" data-view="all" aria-pressed="true">All</button>
+              <button type="button" data-view="gainers" aria-pressed="false">Gainers</button>
+              <button type="button" data-view="losers" aria-pressed="false">Losers</button>
+              <button type="button" data-view="active" aria-pressed="false">Most active</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data" id="co-table">
+              <thead><tr>
+                <th class="sortable" data-sort="name">Company</th>
+                <th class="hide-sm">Sector</th>
+                <th class="sortable r" data-sort="price">Price</th>
+                <th class="sortable r" data-sort="change">Change</th>
+                <th class="sortable r hide-sm" data-sort="volume">Volume</th>
+                <th class="sortable r hide-sm" data-sort="mcap" aria-sort="descending">Market cap</th>
+                <th>Data</th>
+                <th><span class="sr-only">Actions</span></th>
+              </tr></thead>
+              <tbody id="co-body"></tbody>
+            </table>
+          </div>
+          <div class="pager"><span id="pg-info"></span><div class="stock-actions"><button class="btn btn-sm" id="pg-prev" type="button">Previous</button><button class="btn btn-sm" id="pg-next" type="button">Next</button></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

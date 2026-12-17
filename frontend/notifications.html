@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notification history · PriceWatch</title>
+  <meta name="description" content="Indian stock market tracker and price alerts for NSE and BSE">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1524">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PriceWatch">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="assets/vendor/lucide.min.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/notifications.js" defer></script>
+</head>
+<body data-page="notifications">
+  <a class="sr-only" href="#content">Skip to content</a>
+  <div class="app">
+    <aside id="sidebar"></aside>
+    <main>
+      <header id="topbar"></header>
+      <div class="content" id="content">
+        <div class="page-head">
+          <div><h1>Notification history</h1><p>Every message, call and alarm the system tried to send, with what the provider actually reported.</p></div>
+          <a class="btn" href="settings.html#channels"><i data-lucide="send"></i> Test channels</a>
+        </div>
+        <div class="notice" style="margin-bottom:16px"><i data-lucide="info"></i><div><p><b>Delivered</b>: the provider confirmed it (Telegram accepted it, the call was answered, your browser showed it). <b>Sent</b>: the provider accepted it but cannot confirm delivery (email, ntfy, CallMeBot). <b>Failed</b>: the provider returned an error, shown below. <b>Skipped</b>: that channel is not set up yet.</p></div></div>
+        <section class="panel">
+          <div class="toolbar">
+            <select class="input" id="f-channel" aria-label="Channel"><option value="">All channels</option></select>
+            <select class="input" id="f-status" aria-label="Status"><option value="">Any status</option><option>delivered</option><option>sent</option><option>failed</option><option>skipped</option><option>pending</option></select>
+            <select class="input" id="f-kind" aria-label="Type"><option value="">Alerts, reminders and tests</option><option value="alert">Alerts</option><option value="reminder">Reminders</option><option value="test">Tests</option></select>
+            <span class="muted" id="n-summary" style="margin-left:auto;font-size:var(--fs-sm)"></span>
+          </div>
+          <div class="table-wrap" id="n-list"></div>
+          <div class="pager"><span id="pg-info"></span><div class="stock-actions"><button class="btn btn-sm" id="pg-prev" type="button">Newer</button><button class="btn btn-sm" id="pg-next" type="button">Older</button></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

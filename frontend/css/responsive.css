@@ -1,0 +1,40 @@
+/* Responsive rules: tablet & phone */
+
+@media (max-width: 1180px) {
+  .dash { grid-template-columns: 1fr; }
+  .alerts-layout, .settings-layout { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  #sidebar {
+    position: fixed; z-index: 50; left: 0; top: 0; width: 270px;
+    transform: translateX(-100%); transition: transform 0.25s var(--ease);
+    box-shadow: 20px 0 60px rgba(0, 0, 0, 0.4);
+  }
+  body.nav-open #sidebar { transform: none; }
+  body.nav-open::after { content: ""; position: fixed; inset: 0; background: var(--overlay); z-index: 40; }
+  .menu-btn { display: grid; }
+  #topbar { padding: 0 12px; gap: 10px; }
+  .content { padding: 18px 14px 40px; }
+  .watch-row { grid-template-columns: 1fr; gap: 6px; }
+  .watch-row .cond { text-align: left; }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stock-price { text-align: left; }
+  .stock-price .stamp { justify-content: flex-start; }
+  .chart-box { height: 260px; }
+}
+
+@media (max-width: 560px) {
+  h1 { font-size: var(--fs-lg); }
+  .market-pill { display: none; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .span-2 { grid-column: auto; }
+  .channel-grid { grid-template-columns: 1fr; }
+  .alarm-grid { grid-template-columns: 1fr; }
+  .stock-price .big { font-size: var(--fs-xl); }
+  .range52 { grid-column: span 2; }
+  table.data th, table.data td { padding: 9px 10px; }
+  .hide-sm { display: none; }
+}

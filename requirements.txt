@@ -1,0 +1,19 @@
+# Web server + API
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+python-dotenv>=1.0
+
+# Database (SQLite by default; add psycopg[binary] to use PostgreSQL)
+SQLAlchemy>=2.0
+psycopg[binary]>=3.1   # only used when DATABASE_URL points to PostgreSQL (e.g. free Neon)
+
+# HTTP: httpx for Telegram/Twilio/ntfy/WhatsApp, curl_cffi for the NSE/BSE website
+httpx>=0.27
+curl_cffi>=0.7
+
+# Angel One SmartAPI auto-login (TOTP)
+pyotp>=2.9
+
+# Tests
+pytest>=8

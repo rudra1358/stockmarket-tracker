@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · PriceWatch</title>
+  <meta name="description" content="Indian stock market tracker and price alerts for NSE and BSE">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1524">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PriceWatch">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="assets/vendor/lucide.min.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/settings.js" defer></script>
+</head>
+<body data-page="settings">
+  <a class="sr-only" href="#content">Skip to content</a>
+  <div class="app">
+    <aside id="sidebar"></aside>
+    <main>
+      <header id="topbar"></header>
+      <div class="content" id="content">
+        <div class="page-head">
+          <div><h1>Settings</h1><p>Where alerts reach you, how loud they are, and where prices come from. API keys and passwords live only in the server’s <code>.env</code> file and are never shown here.</p></div>
+        </div>
+        <div class="settings-layout">
+          <form class="settings-stack" id="settings-form" novalidate></form>
+          <div class="settings-stack">
+            <section class="panel" id="channels" aria-labelledby="ch-h">
+              <div class="panel-head"><h2 id="ch-h">Notification channels</h2><span class="sub">Save first, then test</span></div>
+              <div class="chan-status" id="chan-status"></div>
+            </section>
+            <section class="panel" aria-labelledby="sys-h">
+              <div class="panel-head"><h2 id="sys-h">System</h2></div>
+              <div class="panel-body"><dl class="health-list" id="sys"></dl>
+                <div class="stock-actions" style="margin-top:14px"><button class="btn btn-sm" id="sync-btn" type="button"><i data-lucide="refresh-cw"></i> Re-sync company list</button><button class="btn btn-sm" id="snap-btn" type="button"><i data-lucide="download"></i> Refresh all prices</button></div>
+              </div>
+            </section>
+            <section class="panel" id="sim-panel" aria-labelledby="sim-h" hidden>
+              <div class="panel-head"><h2 id="sim-h">Test mode: set a simulated price</h2></div>
+              <div class="panel-body alert-form">
+                <p class="hint">Make a simulated stock jump to a price to test an alert from start to finish (sound, Telegram, call…).</p>
+                <div class="ac-wrap"><input class="input" id="sim-q" placeholder="Pick a stock"></div>
+                <div class="input-prefix"><span>₹</span><input class="input" id="sim-price" type="number" step="0.05" min="0.05" placeholder="Price"></div>
+                <button class="btn" id="sim-go" type="button" disabled>Set simulated price</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

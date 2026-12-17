@@ -1,0 +1,30 @@
+# Render Blueprint: free web service running the website + API + price monitor.
+# Render asks for the values marked "sync: false" when you create the service.
+services:
+  - type: web
+    name: pricewatch
+    runtime: docker
+    plan: free
+    region: singapore          # closest Render region to India
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_PASSWORD      # the password you will type on your phone
+        sync: false
+      - key: DATABASE_URL      # free Neon Postgres connection string (keeps alerts across restarts)
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: REQUIRE_PASSWORD
+        value: "true"
+      - key: MARKET_DATA_PROVIDER
+        value: auto
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: ANGEL_API_KEY
+        sync: false
+      - key: ANGEL_CLIENT_CODE
+        sync: false
+      - key: ANGEL_PIN
+        sync: false
+      - key: ANGEL_TOTP_SECRET
+        sync: false

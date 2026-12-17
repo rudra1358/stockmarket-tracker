@@ -1,0 +1,101 @@
+nse_symbol,bse_code,isin,company_name,sector,industry
+ABB,500002,INE117A01022,ABB India Limited,Manufacturing,Capital Goods
+ADANIENSOL,539254,INE931S01010,Adani Energy Solutions Limited,Energy,Power
+ADANIENT,512599,INE423A01024,Adani Enterprises Limited,Metals,Metals & Mining
+ADANIGREEN,541450,INE364U01010,Adani Green Energy Limited,Energy,Power
+ADANIPORTS,532921,INE742F01042,Adani Ports and Special Economic Zone Limited,Others,Services
+ADANIPOWER,533096,INE814H01029,Adani Power Limited,Energy,Power
+AMBUJACEM,500425,INE079A01024,Ambuja Cements Limited,Infrastructure,Construction Materials
+APOLLOHOSP,508869,INE437A01024,Apollo Hospitals Enterprise Limited,Healthcare,Healthcare
+ASIANPAINT,500820,INE021A01026,Asian Paints Limited,Consumer Durables,Consumer Durables
+AXISBANK,532215,INE238A01034,Axis Bank Limited,Banking,Financial Services
+BAJAJ-AUTO,532977,INE917I01010,Bajaj Auto Limited,Automobile,Automobile and Auto Components
+BAJAJFINSV,532978,INE918I01026,Bajaj Finserv Limited,Financial Services,Financial Services
+BAJAJHLDNG,500490,INE118A01012,Bajaj Holdings & Investment Limited,Financial Services,Financial Services
+BAJFINANCE,500034,INE296A01032,Bajaj Finance Limited,Financial Services,Financial Services
+BANKBARODA,532134,INE028A01039,Bank of Baroda,Banking,Financial Services
+BEL,500049,INE263A01024,Bharat Electronics Limited,Manufacturing,Capital Goods
+BHARTIARTL,532454,INE397D01024,Bharti Airtel Limited,Telecommunications,Telecommunication
+BOSCHLTD,500530,INE323A01026,Bosch Limited,Automobile,Automobile and Auto Components
+BPCL,500547,INE029A01011,Bharat Petroleum Corporation Limited,Oil and Gas,Oil Gas & Consumable Fuels
+BRITANNIA,500825,INE216A01030,Britannia Industries Limited,FMCG,Fast Moving Consumer Goods
+BSE,,INE118H01025,BSE Limited,Financial Services,Financial Services
+CANBK,532483,INE476A01022,Canara Bank,Banking,Financial Services
+CGPOWER,500093,INE067A01029,CG Power and Industrial Solutions Limited,Manufacturing,Capital Goods
+CHOLAFIN,511243,INE121A01024,Cholamandalam Investment and Finance Company Limited,Financial Services,Financial Services
+CIPLA,500087,INE059A01026,Cipla Limited,Healthcare,Healthcare
+COALINDIA,533278,INE522F01014,Coal India Limited,Oil and Gas,Oil Gas & Consumable Fuels
+CUMMINSIND,500480,INE298A01020,Cummins India Limited,Manufacturing,Capital Goods
+DIVISLAB,532488,INE361B01024,Divi's Laboratories Limited,Healthcare,Healthcare
+DLF,532868,INE271C01023,DLF Limited,Real Estate,Realty
+DMART,540376,INE192R01011,Avenue Supermarts Limited,Others,Consumer Services
+DRREDDY,500124,INE089A01031,Dr. Reddy's Laboratories Limited,Healthcare,Healthcare
+EICHERMOT,505200,INE066A01021,Eicher Motors Limited,Automobile,Automobile and Auto Components
+ENRIN,544390,INE1NPP01017,Siemens Energy India Limited,Manufacturing,Capital Goods
+ETERNAL,543320,INE758T01015,ETERNAL LIMITED,Others,Consumer Services
+GAIL,532155,INE129A01019,GAIL (India) Limited,Oil and Gas,Oil Gas & Consumable Fuels
+GODREJCP,532424,INE102D01028,Godrej Consumer Products Limited,FMCG,Fast Moving Consumer Goods
+GRASIM,500300,INE047A01021,Grasim Industries Limited,Infrastructure,Construction Materials
+HAL,541154,INE066F01020,Hindustan Aeronautics Limited,Manufacturing,Capital Goods
+HCLTECH,532281,INE860A01027,HCL Technologies Limited,Information Technology,Information Technology
+HDFCAMC,541729,INE127D01025,HDFC Asset Management Company Limited,Financial Services,Financial Services
+HDFCBANK,500180,INE040A01034,HDFC Bank Limited,Banking,Financial Services
+HDFCLIFE,540777,INE795G01014,HDFC Life Insurance Company Limited,Financial Services,Financial Services
+HINDALCO,500440,INE038A01020,Hindalco Industries Limited,Metals,Metals & Mining
+HINDUNILVR,500696,INE030A01027,Hindustan Unilever Limited,FMCG,Fast Moving Consumer Goods
+HINDZINC,500188,INE267A01025,Hindustan Zinc Limited,Metals,Metals & Mining
+HYUNDAI,544274,INE0V6F01027,Hyundai Motor India Limited,Automobile,Automobile and Auto Components
+ICICIBANK,532174,INE090A01021,ICICI Bank Limited,Banking,Financial Services
+IDEA,532822,INE669E01016,Vodafone Idea Limited,Telecommunications,Telecommunication
+INDIGO,539448,INE646L01027,InterGlobe Aviation Limited,Others,Services
+INFY,500209,INE009A01021,Infosys Limited,Information Technology,Information Technology
+IOC,530965,INE242A01010,Indian Oil Corporation Limited,Oil and Gas,Oil Gas & Consumable Fuels
+IRFC,543257,INE053F01010,Indian Railway Finance Corporation Limited,Financial Services,Financial Services
+ITC,500875,INE154A01025,ITC Limited,FMCG,Fast Moving Consumer Goods
+JINDALSTEL,532286,INE749A01030,JINDAL STEEL LIMITED,Metals,Metals & Mining
+JIOFIN,543940,INE758E01017,Jio Financial Services Limited,Financial Services,Financial Services
+JSWSTEEL,500228,INE019A01038,JSW Steel Limited,Metals,Metals & Mining
+KOTAKBANK,500247,INE237A01036,Kotak Mahindra Bank Limited,Banking,Financial Services
+LT,500510,INE018A01030,Larsen & Toubro Limited,Infrastructure,Construction
+LTM,540005,INE214T01019,LTM Limited,Information Technology,Information Technology
+M&M,500520,INE101A01026,Mahindra & Mahindra Limited,Automobile,Automobile and Auto Components
+MARUTI,532500,INE585B01010,Maruti Suzuki India Limited,Automobile,Automobile and Auto Components
+MAXHEALTH,543220,INE027H01010,Max Healthcare Institute Limited,Healthcare,Healthcare
+MAZDOCK,543237,INE249Z01020,Mazagon Dock Shipbuilders Limited,Manufacturing,Capital Goods
+MOTHERSON,517334,INE775A01035,Samvardhana Motherson International Limited,Automobile,Automobile and Auto Components
+MUTHOOTFIN,533398,INE414G01012,Muthoot Finance Limited,Financial Services,Financial Services
+NESTLEIND,500790,INE239A01024,Nestle India Limited,FMCG,Fast Moving Consumer Goods
+NTPC,532555,INE733E01010,NTPC Limited,Energy,Power
+ONGC,500312,INE213A01029,Oil & Natural Gas Corporation Limited,Oil and Gas,Oil Gas & Consumable Fuels
+PFC,532810,INE134E01011,Power Finance Corporation Limited,Financial Services,Financial Services
+PIDILITIND,500331,INE318A01026,Pidilite Industries Limited,Chemicals,Chemicals
+PNB,532461,INE160A01022,Punjab National Bank,Banking,Financial Services
+POLYCAB,542652,INE455K01017,Polycab India Limited,Manufacturing,Capital Goods
+POWERGRID,532898,INE752E01010,Power Grid Corporation of India Limited,Energy,Power
+POWERINDIA,543187,INE07Y701011,Hitachi Energy India Limited,Manufacturing,Capital Goods
+RELIANCE,500325,INE002A01018,Reliance Industries Limited,Oil and Gas,Oil Gas & Consumable Fuels
+SBILIFE,540719,INE123W01016,SBI Life Insurance Company Limited,Financial Services,Financial Services
+SBIN,500112,INE062A01020,State Bank of India,Banking,Financial Services
+SHRIRAMFIN,511218,INE721A01047,Shriram Finance Limited,Financial Services,Financial Services
+SIEMENS,500550,INE003A01024,Siemens Limited,Manufacturing,Capital Goods
+SOLARINDS,532725,INE343H01029,Solar Industries India Limited,Chemicals,Chemicals
+SUNPHARMA,524715,INE044A01036,Sun Pharmaceutical Industries Limited,Healthcare,Healthcare
+TATACAP,544574,INE976I01016,Tata Capital Limited,Financial Services,Financial Services
+TATACONSUM,500800,INE192A01025,TATA CONSUMER PRODUCTS LIMITED,FMCG,Fast Moving Consumer Goods
+TATAPOWER,500400,INE245A01021,Tata Power Company Limited,Energy,Power
+TATASTEEL,500470,INE081A01020,Tata Steel Limited,Metals,Metals & Mining
+TCS,532540,INE467B01029,Tata Consultancy Services Limited,Information Technology,Information Technology
+TECHM,532755,INE669C01036,Tech Mahindra Limited,Information Technology,Information Technology
+TITAN,500114,INE280A01028,Titan Company Limited,Consumer Durables,Consumer Durables
+TMCV,544569,INE1TAE01010,Tata Motors Limited,Manufacturing,Capital Goods
+TMPV,500570,INE155A01022,Tata Motors Passenger Vehicles Limited,Automobile,Automobile and Auto Components
+TORNTPHARM,500420,INE685A01028,Torrent Pharmaceuticals Limited,Healthcare,Healthcare
+TRENT,500251,INE849A01020,Trent Limited,Others,Consumer Services
+TVSMOTOR,532343,INE494B01023,TVS Motor Company Limited,Automobile,Automobile and Auto Components
+ULTRACEMCO,532538,INE481G01011,UltraTech Cement Limited,Infrastructure,Construction Materials
+UNIONBANK,532477,INE692A01016,Union Bank of India,Banking,Financial Services
+VAML,544780,INE1CDF01017,Vedanta Aluminium Metal Limited,Metals,Metals & Mining
+VBL,540180,INE200M01039,Varun Beverages Limited,FMCG,Fast Moving Consumer Goods
+VEDL,500295,INE205A01025,Vedanta Limited,Metals,Metals & Mining
+WIPRO,507685,INE075A01022,Wipro Limited,Information Technology,Information Technology
+ZYDUSLIFE,532321,INE010B01027,Zydus Lifesciences Limited,Healthcare,Healthcare

@@ -142,7 +142,7 @@ python -m backend.app
 Open **http://127.0.0.1:8000**. On first start the app:
 
 - creates `data/stock_alerts.db` (SQLite),
-- downloads the full NSE + BSE company list. If the exchanges are unreachable, it loads a starter list of about 110 large companies and retries every hour,
+- downloads the full NSE + BSE company list. If the exchanges are unreachable, it loads a starter list of the 100 NIFTY 100 companies and retries every hour,
 - starts the monitor. The sidebar shows "Monitor running" with the time of the last check.
 
 Other ways to run it:
@@ -421,7 +421,7 @@ curl -X POST http://127.0.0.1:8000/api/alerts -H "Content-Type: application/json
 | Problem | What to check |
 |---|---|
 | "Monitor not responding" in the sidebar | Is the server process still running? Look at `data/app.log`. With `RUN_MONITOR_IN_PROCESS=false` you must start the worker separately. |
-| Only ~110 companies are listed | The NSE/BSE list download failed (shown on the All companies page with the error). Check your internet, then press **Re-sync company list** in Settings. |
+| Only ~100 companies are listed | The NSE/BSE list download failed (shown on the All companies page with the error). Check your internet, then press **Re-sync company list** in Settings. |
 | Prices show `STALE` or "Market data unavailable" | The source is failing. Settings → System shows whether NSE requests are paused after errors. Try `/api/system/diagnostics?symbol=RELIANCE`. Consider Angel One. |
 | NSE answers 401/403 | NSE's bot protection blocked the request. The client re-opens the homepage for fresh cookies and retries, then backs off for 30 s to 10 min. Some cloud/datacenter IPs are blocked by NSE: use Angel One on servers. |
 | Angel One "Invalid totp" | `ANGEL_TOTP_SECRET` must be the base32 secret, not the 6-digit code. Also check that the server clock is correct (`timedatectl`). |
@@ -460,7 +460,7 @@ indian-stock-alert/
 │   │   ├── channels.py        one function per provider (Telegram, CallMeBot, Twilio, SMTP, ntfy, WhatsApp)
 │   │   └── telegram_listener.py     bot commands and the Acknowledge button
 │   ├── workers/monitor_worker.py    run the monitor as a separate process
-│   └── data/seed_stocks.csv   starter list used only when the exchanges are unreachable
+│   └── data/seed_stocks.csv   starter list (NIFTY 100) used only when the exchanges are unreachable
 ├── frontend/
 │   ├── index.html, companies.html, search.html, watchlist.html, alerts.html,
 │   │   notifications.html, settings.html, login.html

@@ -3,8 +3,9 @@
 .env.*
 !.env.example
 
-# runtime data: SQLite database, logs, session secret, caches
-data/
+# runtime data: SQLite database, logs, session secret, caches (project-root data/ only;
+# backend/data/seed_stocks.csv is source and must stay tracked)
+/data/
 
 # python
 __pycache__/

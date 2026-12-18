@@ -1,5 +1,10 @@
 /* Responsive rules: tablet & phone */
 
+/* bottom tab bar: phones only */
+.tabbar { display: none; }
+.show-sm { display: none; }
+.c-ch-label { display: none; }
+
 @media (max-width: 1180px) {
   .dash { grid-template-columns: 1fr; }
   .alerts-layout, .settings-layout { grid-template-columns: 1fr; }
@@ -24,6 +29,84 @@
   .stock-price { text-align: left; }
   .stock-price .stamp { justify-content: flex-start; }
   .chart-box { height: 260px; }
+
+  /* ---- bottom tab bar replaces the hamburger for everyday pages */
+  :root { --tabbar-h: 62px; }
+  body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); }
+  .tabbar {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    position: fixed; z-index: 30; left: 0; right: 0; bottom: 0;
+    height: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: color-mix(in srgb, var(--bg-sunk) 94%, transparent);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--rule);
+  }
+  .tab {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    border: 0; background: none; font: inherit; cursor: pointer;
+    color: var(--muted); font-size: 0.7rem; font-weight: 700; text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tab:hover { text-decoration: none; color: var(--text-2); }
+  .tab svg { width: 22px; height: 22px; }
+  .tab.active { color: var(--mari); }
+  .tab.active::before { content: ""; position: absolute; top: 0; left: 28%; right: 28%; height: 3px; border-radius: 0 0 3px 3px; background: var(--mari); }
+  .tab-count {
+    position: absolute; top: 6px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 4px;
+    border-radius: 9px; background: var(--mari); color: var(--mari-ink); font-size: 0.65rem; line-height: 17px; text-align: center;
+  }
+  .menu-btn { display: none; }
+  #sidebar { padding-bottom: calc(var(--tabbar-h) + 18px); }
+  #toasts { left: 12px; right: 12px; bottom: calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom, 0px)); }
+  .toast { max-width: none; }
+  .save-bar { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); }
+
+  /* ---- alerts table becomes one card per alert */
+  .alert-table thead { display: none; }
+  .alert-table, .alert-table tbody { display: block; }
+  .alert-table tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "stock status" "ladder ladder" "ch act";
+    gap: 2px 12px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--rule);
+  }
+  .alert-table tr:last-child { border-bottom: 0; }
+  table.data.alert-table td, table.data.alert-table td:first-child, table.data.alert-table td:last-child { display: block; padding: 0; border: 0; }
+  .alert-table tbody tr:hover td { background: none; }
+  .alert-table td.c-stock { grid-area: stock; }
+  .alert-table td.c-status { grid-area: status; text-align: right; align-self: start; }
+  .alert-table td.c-status .alert-sub { display: block; }
+  .alert-table td.ladder-cell { grid-area: ladder; min-width: 0; }
+  .alert-table .ladder { min-width: 0; }
+  .alert-table td.c-ch { grid-area: ch; }
+  .c-ch-label { display: inline; }
+  .alert-table td.c-act { grid-area: act; }
+  .alert-table .alert-sub { display: block; }
+  .alert-table .row-actions .btn-icon { width: 40px; height: 40px; }
+  .alert-table .row-actions .btn-icon svg { width: 18px; height: 18px; }
+
+  /* ---- other tables: each row stacks into label / value lines */
+  table.stack thead { display: none; }
+  table.stack, table.stack tbody, table.stack tr { display: block; }
+  table.stack tr { padding: 10px 16px; border-bottom: 1px solid var(--rule); }
+  table.stack tr:last-child { border-bottom: 0; }
+  table.data.stack td, table.data.stack td.hide-sm, table.data.stack td:first-child, table.data.stack td:last-child {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+    padding: 3px 0; border: 0; text-align: right; white-space: normal !important;
+  }
+  table.stack td::before { content: attr(data-label); flex: none; color: var(--muted); font-size: var(--fs-xs); font-weight: 700; text-align: left; }
+  table.data.stack td.stack-full { display: block; text-align: left; }
+  table.stack td.stack-full::before { display: block; margin-bottom: 2px; }
+  table.stack tbody tr:hover td { background: none; }
+
+  /* ---- bigger touch targets, and 16px inputs so iPhones don't zoom in on focus */
+  .input, select.input, textarea.input { height: 44px; font-size: 16px; }
+  .search-hero .input { height: 52px; }
+  .btn { height: 40px; }
+  .btn-sm { height: 34px; }
+  .seg button { padding: 8px 12px; }
+  .check input, .channel-opt input { width: 20px; height: 20px; }
+  .channel-opt { padding: 12px; }
 }
 
 @media (max-width: 560px) {
@@ -37,4 +120,35 @@
   .range52 { grid-column: span 2; }
   table.data th, table.data td { padding: 9px 10px; }
   .hide-sm { display: none; }
+  .show-sm { display: block; margin-top: 3px; }
+
+  .content { padding: 16px 12px 28px; }
+  .panel-head { padding: 12px 14px; }
+  .panel-body { padding: 14px; }
+  .page-head { margin-bottom: 14px; }
+  .page-head p { font-size: var(--fs-sm); }
+  .page-head .btn { width: 100%; height: 44px; }
+
+  /* dashboard: two index tiles per row, without the high/low detail */
+  .index-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .index-cell { padding: 12px 14px; }
+  .index-cell:nth-child(2n) { border-right: 0; }
+  .index-cell .name { flex-wrap: wrap; }
+  .index-cell .val { font-size: var(--fs-md); }
+  .index-cell .range { display: none; }
+  .watch-row { padding: 12px 14px; }
+
+  /* tables: tighter, company names may wrap */
+  table.data th, table.data td { padding: 9px 8px; }
+  table.data th:first-child, table.data td:first-child { padding-left: 14px; }
+  table.data th:last-child, table.data td:last-child { padding-right: 12px; }
+  .row-actions { gap: 0; }
+  .toolbar { padding: 12px 14px; }
+  .toolbar .input, .toolbar select.input { width: 100%; }
+  .toolbar .grow { min-width: 0; }
+
+  /* alarm popup: full-width buttons that are easy to hit */
+  .alarm { padding: 18px; }
+  .alarm-actions .btn { flex: 1 1 100%; height: 50px; }
+  .stat { padding: 12px 14px; }
 }

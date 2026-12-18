@@ -239,7 +239,9 @@ def send_ntfy(ctx: NotificationContext) -> ChannelResult:
         return _missing("ntfy topic in Settings")
     # RFC 2047 keeps ₹ and emoji intact in an HTTP header (ntfy decodes it)
     headers = {"Title": Header(ctx.title or "Stock alert", "utf-8").encode(),
-               "Priority": "urgent" if ctx.kind != "test" else "high",
+               # Tests use the same priority as real alerts, so the phone plays the
+               # same alarm sound you set up in the ntfy app for urgent messages.
+               "Priority": "urgent",
                "Tags": "rotating_light,chart_with_upwards_trend"}
     if config.ntfy_token:
         headers["Authorization"] = f"Bearer {config.ntfy_token}"

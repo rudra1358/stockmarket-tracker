@@ -24,7 +24,7 @@
         box.innerHTML = `<div class="empty">${Object.values(state).some((v) => v && v !== 1) ? "Nothing matches these filters."
           : "No notifications yet. Use the test buttons in Settings to check each channel."}</div>`;
       } else {
-        box.innerHTML = `<table class="data"><thead><tr><th>When</th><th>Channel</th><th>Type</th><th>Status</th>
+        box.innerHTML = `<table class="data stack"><thead><tr><th>When</th><th>Channel</th><th>Type</th><th>Status</th>
           <th>Message and provider response</th></tr></thead><tbody>${d.items.map(row).join("")}</tbody></table>`;
       }
       const from = (state.page - 1) * PAGE + 1, to = Math.min(d.total, state.page * PAGE);
@@ -39,12 +39,12 @@
   function row(n) {
     const msg = (n.message || "").split("\n")[0];
     return `<tr>
-      <td style="white-space:nowrap">${fmt.datetime(n.created_at)}</td>
-      <td>${esc(labels[n.channel] || n.channel)}</td>
-      <td><span class="alert-sub">${KIND_TEXT[n.kind] || n.kind}</span></td>
-      <td><span class="tag tag-${n.delivery_status}">${STATUS_TEXT[n.delivery_status] || n.delivery_status}</span>
+      <td style="white-space:nowrap" data-label="When">${fmt.datetime(n.created_at)}</td>
+      <td data-label="Channel">${esc(labels[n.channel] || n.channel)}</td>
+      <td data-label="Type"><span class="alert-sub">${KIND_TEXT[n.kind] || n.kind}</span></td>
+      <td data-label="Status"><span class="tag tag-${n.delivery_status}">${STATUS_TEXT[n.delivery_status] || n.delivery_status}</span>
         ${n.attempts > 1 ? `<span class="alert-sub">${n.attempts} attempts</span>` : ""}</td>
-      <td><span style="font-size:var(--fs-sm)">${esc(msg.slice(0, 140))}</span>
+      <td class="stack-full" data-label="Message and provider response"><span style="font-size:var(--fs-sm)">${esc(msg.slice(0, 140))}</span>
         ${n.error ? `<span class="alert-sub warn-text" style="display:block">${esc(n.error)}</span>` : ""}
         ${n.provider_ref ? `<span class="alert-sub" style="display:block">Ref ${esc(n.provider_ref)}</span>` : ""}</td>
     </tr>`;

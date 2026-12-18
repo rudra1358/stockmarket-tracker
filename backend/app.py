@@ -76,6 +76,10 @@ async def security_headers(request: Request, call_next):
             "font-src 'self'; connect-src 'self'; media-src 'self' data: blob:; frame-ancestors 'none'")
     if request.url.path.endswith((".html", "/")) or request.url.path.startswith("/api/"):
         resp.headers.setdefault("Cache-Control", "no-store")
+    elif request.url.path.endswith((".css", ".js", ".webmanifest")):
+        # Without this, phones keep using old CSS/JS after an update. "no-cache" means:
+        # keep a copy, but ask the server each time; an unchanged file costs a tiny 304 answer.
+        resp.headers.setdefault("Cache-Control", "no-cache")
     return resp
 
 

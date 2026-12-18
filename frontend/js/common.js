@@ -277,6 +277,29 @@
     ["settings", "settings.html", "settings", "Settings"],
   ];
 
+  // Bottom tab bar on phones: the most used pages one tap away; "More" opens the full menu.
+  const TABS = [
+    ["dashboard", "index.html", "layout-dashboard", "Home"],
+    ["alerts", "alerts.html", "bell-ring", "Alerts"],
+    ["watchlist", "watchlist.html", "star", "Watchlist"],
+    ["search", "search.html", "search", "Search"],
+  ];
+
+  function renderTabbar(page) {
+    const inTabs = TABS.some(([id]) => id === page);
+    const bar = App.h(`<nav class="tabbar" aria-label="Quick navigation">
+      ${TABS.map(([id, href, icon, label]) => `
+        <a href="${href}" class="tab ${id === page ? "active" : ""}" ${id === page ? 'aria-current="page"' : ""}>
+          <i data-lucide="${icon}"></i><span>${label}</span>
+          ${id === "alerts" ? '<span class="tab-count" id="tab-alert-count" hidden></span>' : ""}
+        </a>`).join("")}
+      <button type="button" class="tab ${inTabs ? "" : "active"}" id="tab-more" aria-label="More pages and monitor status">
+        <i data-lucide="menu"></i><span>More</span></button>
+    </nav>`);
+    document.body.appendChild(bar);
+    App.$("#tab-more").addEventListener("click", () => document.body.classList.toggle("nav-open"));
+  }
+
   function renderShell(page) {
     const side = App.$("#sidebar");
     side.innerHTML = `
@@ -308,6 +331,7 @@
       </div>`;
     const banner = App.h('<div class="sim-banner" id="sim-banner" hidden>Test mode: prices are SIMULATED, not real market data. Switch the data provider in Settings.</div>');
     App.$("main").insertBefore(banner, App.$("main").firstChild);
+    renderTabbar(page);
 
     App.$("#theme-btn").addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -378,6 +402,8 @@
       + (lastCycle.price_unavailable ? `<br><span class="warn-text">${lastCycle.price_unavailable} without price data</span>` : "");
     const cnt = App.$("#nav-alert-count");
     if (cnt) { cnt.hidden = !lastCycle.active_alerts; cnt.textContent = lastCycle.active_alerts; }
+    const tcnt = App.$("#tab-alert-count");
+    if (tcnt) { tcnt.hidden = !lastCycle.active_alerts; tcnt.textContent = lastCycle.active_alerts; }
   }
 
   async function loadMonitor() {
@@ -397,6 +423,20 @@
   // ------------------------------------------------------------------ alarm (sound + popup + desktop)
   App.settings = null;
   const activeAlarms = new Map();   // trigger_id -> modal handle
+  let vibrateTimer = null;
+  // Phones: vibrate along with the siren until the alarm is silenced. Browsers only
+  // allow this after you have tapped the page once, and never with the screen off.
+  function startVibration() {
+    if (!navigator.vibrate || vibrateTimer) return;
+    const buzz = () => navigator.vibrate([700, 300, 700, 300, 700]);
+    buzz();
+    vibrateTimer = setInterval(buzz, 4000);
+  }
+  function stopAlarmEffects() {
+    window.AlarmSound.stop();
+    if (vibrateTimer) { clearInterval(vibrateTimer); vibrateTimer = null; }
+    if (navigator.vibrate) navigator.vibrate(0);
+  }
 
   App.alarm = {
     show(ev) {
@@ -408,6 +448,7 @@
           ev.volume != null ? ev.volume : (App.settings ? App.settings.volume : 90));
         if (!ok) App.$("#sound-unlock").hidden = false;
         shown.sound = !!ok;
+        startVibration();
       }
       if (ev.desktop && "Notification" in window && Notification.permission === "granted") {
         try {
@@ -435,7 +476,7 @@
           ${ev.trigger_id ? '<p class="alarm-foot">Acknowledging stops the sound in every open tab and cancels further reminders and calls.</p>' : ""}
         </div>`, { cls: "modal-alarm", noEscape: true });
       activeAlarms.set(id, m);
-      const silence = () => { m.close(); activeAlarms.delete(id); if (!activeAlarms.size) window.AlarmSound.stop(); };
+      const silence = () => { m.close(); activeAlarms.delete(id); if (!activeAlarms.size) stopAlarmEffects(); };
       App.$("[data-silence]", m.el).addEventListener("click", silence);
       const ack = App.$("[data-ack]", m.el);
       if (ack) ack.addEventListener("click", async () => {
@@ -455,7 +496,7 @@
     acknowledged(ev) {
       if (ev.trigger_id == null) { activeAlarms.forEach((m) => m.close()); activeAlarms.clear(); }
       else if (activeAlarms.has(ev.trigger_id)) { activeAlarms.get(ev.trigger_id).close(); activeAlarms.delete(ev.trigger_id); }
-      if (!activeAlarms.size) window.AlarmSound.stop();
+      if (!activeAlarms.size) stopAlarmEffects();
     },
   };
 
@@ -505,8 +546,7 @@
     document.title = (opts.title ? opts.title + " · " : "") + "PriceWatch";
     // unlock audio on the first interaction (browser autoplay rule)
     const unlock = () => { window.AlarmSound.unlock(); App.$("#sound-unlock").hidden = true; };
-    document.addEventListener("pointerdown", unlock, { once: true });
-    document.addEventListener("keydown", unlock, { once: true });
+    ["pointerdown", "touchend", "click", "keydown"].forEach((t) => document.addEventListener(t, unlock, { once: true }));
     App.$("#sound-unlock").addEventListener("click", unlock);
     setTimeout(() => { if (!window.AlarmSound.unlocked) App.$("#sound-unlock").hidden = false; }, 1500);
 

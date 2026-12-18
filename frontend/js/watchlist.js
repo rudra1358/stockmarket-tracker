@@ -16,18 +16,19 @@
         return;
       }
       box.innerHTML = `<table class="data"><thead><tr><th>Company</th><th class="r">Price</th><th class="r">Change</th>
-        <th class="r hide-sm">Day range</th><th class="r hide-sm">Volume</th><th>Data</th><th><span class="sr-only">Actions</span></th></tr></thead>
+        <th class="r hide-sm">Day range</th><th class="r hide-sm">Volume</th><th class="hide-sm">Data</th><th><span class="sr-only">Actions</span></th></tr></thead>
         <tbody>${d.items.map((s) => {
           const q = s.quote;
           const dir = q ? fmt.dir(q.change) : "flat";
+          const badge = q ? App.badge(q.display_status, fmt.datetime(q.exchange_ts || q.fetched_at)) : App.badge("UNAVAILABLE");
           return `<tr>
             <td><a class="co-name" href="search.html?id=${s.id}">${esc(s.company_name)}</a>
               <span class="co-codes">${s.nse_symbol ? `<b>${esc(s.nse_symbol)}</b>` : ""}${s.bse_code ? ` BSE ${esc(s.bse_code)}` : ""}</span></td>
-            <td class="r num">${q ? fmt.price(q.ltp) : "—"}</td>
-            <td class="r">${q ? `<span class="chg ${dir}">${fmt.change(q.change)} (${fmt.pct(q.pchange)})</span>` : "—"}</td>
+            <td class="r num">${q ? fmt.price(q.ltp) : "—"}<span class="show-sm">${badge}</span></td>
+            <td class="r">${q ? `<span class="chg ${dir}"><span class="hide-sm">${fmt.change(q.change)} (</span>${fmt.pct(q.pchange)}<span class="hide-sm">)</span></span>` : "—"}</td>
             <td class="r num hide-sm">${q && q.low ? fmt.num(q.low) + " – " + fmt.num(q.high) : "—"}</td>
             <td class="r num hide-sm">${q ? fmt.volume(q.volume) : "—"}</td>
-            <td>${q ? App.badge(q.display_status, fmt.datetime(q.exchange_ts || q.fetched_at)) : App.badge("UNAVAILABLE")}</td>
+            <td class="hide-sm">${badge}</td>
             <td class="r"><div class="row-actions">
               <a class="btn btn-sm btn-ghost btn-icon" href="alerts.html?stock=${s.id}" title="Create price alert" aria-label="Create price alert"><i data-lucide="bell-plus"></i></a>
               <button class="btn btn-sm btn-ghost btn-icon" type="button" data-remove="${s.id}" title="Remove" aria-label="Remove ${esc(s.company_name)}"><i data-lucide="x"></i></button>

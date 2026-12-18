@@ -68,7 +68,7 @@
             <input type="checkbox" value="${c.channel}" ${chosen.includes(c.channel) ? "checked" : ""}>
             <span>${esc(c.label)}${c.ready ? "" : `<small>Needs ${esc(c.missing.join(" and "))}</small>`}</span>
           </label>`).join("")}</div>
-        <p class="hint">Telegram, calls and email reach you even when your computer is off. Sound and desktop notifications only work while a PriceWatch tab is open.</p>
+        <p class="hint">Telegram, calls and email reach you even when your computer is off. Sound and desktop notifications only work while a PriceWatch tab is open and, on a phone, the screen is on. For a siren on a locked phone, use Phone push (ntfy).</p>
       </div>
       <div class="field">
         <span class="label">How often</span>
@@ -234,18 +234,18 @@
         return;
       }
       box.innerHTML = `<table class="data alert-table"><thead><tr><th>Stock and condition</th><th>Current vs target</th>
-        <th class="hide-sm">Notify by</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
+        <th>Notify by</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
         ${d.items.map((a) => `<tr>
-          <td><a class="co-name" href="search.html?id=${a.stock_id}">${esc(a.nse_symbol || a.bse_code)}</a>
+          <td class="c-stock"><a class="co-name" href="search.html?id=${a.stock_id}">${esc(a.nse_symbol || a.bse_code)}</a>
             <span class="alert-sub">${esc(a.description)} on ${a.exchange}${a.frequency === "recurring" ? ", repeats" : ""}</span>
             ${a.note ? `<span class="alert-sub">${esc(a.note)}</span>` : ""}</td>
           <td class="ladder-cell">${App.ladder(a, { compact: true })}
             <span class="alert-sub">${a.last_checked_at ? "Checked " + fmt.ago(a.last_checked_at) : "Not checked yet"}
             ${a.last_price_status ? " " + App.badge(a.quote ? a.quote.display_status : a.last_price_status) : ""}</span></td>
-          <td class="hide-sm"><span class="alert-sub">${a.channels.map((c) => SHORT_CH[c] || c).join(", ")}</span></td>
-          <td><span class="tag tag-${a.status}">${a.status === "active" ? "Watching" : a.status === "paused" ? "Paused" : "Triggered"}</span>
+          <td class="c-ch"><span class="alert-sub"><span class="c-ch-label">Notify by: </span>${a.channels.map((c) => SHORT_CH[c] || c).join(", ")}</span></td>
+          <td class="c-status"><span class="tag tag-${a.status}">${a.status === "active" ? "Watching" : a.status === "paused" ? "Paused" : "Triggered"}</span>
             ${a.trigger_count ? `<span class="alert-sub">Fired ${a.trigger_count}×</span>` : ""}</td>
-          <td class="r"><div class="row-actions">
+          <td class="r c-act"><div class="row-actions">
             ${a.status === "active" ? btn("pause", a.id, "pause", "Pause") : ""}
             ${a.status === "paused" ? btn("resume", a.id, "play", "Resume") : ""}
             ${a.status === "triggered" ? btn("reset", a.id, "rotate-ccw", "Re-arm this alert") : ""}
@@ -289,16 +289,16 @@
     try {
       const d = await App.api("/api/alerts/triggers?limit=50");
       if (!d.items.length) { box.innerHTML = `<div class="empty">No alert has fired yet.</div>`; return; }
-      box.innerHTML = `<table class="data"><thead><tr><th>When</th><th>Stock</th><th class="r">Detected price</th>
+      box.innerHTML = `<table class="data stack"><thead><tr><th>When</th><th>Stock</th><th class="r">Detected price</th>
         <th class="hide-sm">Condition</th><th>Price data</th><th>Acknowledged</th></tr></thead><tbody>
         ${d.items.map((t) => `<tr>
-          <td>${fmt.datetime(t.triggered_at)}</td>
-          <td><b>${esc(t.symbol)}</b> <span class="alert-sub">${t.exchange}</span></td>
-          <td class="r num">${fmt.price(t.price)}</td>
-          <td class="hide-sm"><span class="alert-sub">${esc(t.description)}</span></td>
-          <td>${App.badge(t.data_status === "LIVE" || t.data_status === "SIMULATED" || t.data_status === "EOD" ? t.data_status : "DELAYED")}
+          <td data-label="When">${fmt.datetime(t.triggered_at)}</td>
+          <td data-label="Stock"><b>${esc(t.symbol)}</b> <span class="alert-sub">${t.exchange}</span></td>
+          <td class="r num" data-label="Detected price">${fmt.price(t.price)}</td>
+          <td class="hide-sm" data-label="Condition"><span class="alert-sub">${esc(t.description)}</span></td>
+          <td data-label="Price data">${App.badge(t.data_status === "LIVE" || t.data_status === "SIMULATED" || t.data_status === "EOD" ? t.data_status : "DELAYED")}
             ${t.data_status === "SIMULATED" ? "" : `<span class="alert-sub">${esc(App.SOURCE_LABELS[t.data_source] || t.data_source || "")}</span>`}</td>
-          <td>${t.acknowledged_at ? `<span class="alert-sub">${fmt.datetime(t.acknowledged_at)}${t.ack_via ? " via " + esc(t.ack_via) : ""}</span>`
+          <td data-label="Acknowledged">${t.acknowledged_at ? `<span class="alert-sub">${fmt.datetime(t.acknowledged_at)}${t.ack_via ? " via " + esc(t.ack_via) : ""}</span>`
             : `<button class="btn btn-sm" type="button" data-ack="${t.id}">Acknowledge</button>`}
             ${t.reminders_sent ? `<span class="alert-sub" style="display:block">${t.reminders_sent} reminder${t.reminders_sent > 1 ? "s" : ""} sent</span>` : ""}</td>
         </tr>`).join("")}</tbody></table>`;

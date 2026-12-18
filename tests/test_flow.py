@@ -156,6 +156,34 @@ def test_callmebot_error_page_is_failure(client, monkeypatch):
     assert res["status"] == "failed"
 
 
+CALLMEBOT_BUSY_PAGE = ('<html><head><script>window.dataLayer = window.dataLayer || []; function gtag()'
+                       '{dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "UA-149177385-1");'
+                       '</script></head><body><p>ERROR: Two calls to the same user (@my_name) within 65 seconds.'
+                       '</p></body></html>')
+
+
+def test_callmebot_busy_error_is_readable(client, monkeypatch):
+    """The real message must survive, not the page's analytics script."""
+    client.put("/api/settings", json={"callmebot_username": "@my_name"})
+    monkeypatch.setattr(httpx, "get", lambda *a, **k: FakeResp(200, None, CALLMEBOT_BUSY_PAGE))
+    res = client.post("/api/settings/test/callmebot_call").json()
+    assert res["status"] == "failed"
+    assert res["error"].startswith("CallMeBot HTTP 200: ERROR: Two calls to the same user")
+    assert "gtag" not in res["error"] and "wait a minute" in res["error"]
+
+
+def test_callmebot_alert_call_waits_while_busy(monkeypatch):
+    """A real alert refused as 'too soon' is placed again after a pause; a test is not."""
+    answers = [FakeResp(200, None, CALLMEBOT_BUSY_PAGE), FakeResp(200, None, "<p>Call queued</p>")]
+    monkeypatch.setattr(httpx, "get", lambda *a, **k: answers.pop(0))
+    pauses = []
+    monkeypatch.setattr(channels.time, "sleep", pauses.append)
+    ctx = channels.NotificationContext(kind="alert", title="t", text="t", html_text="t", voice="Attention!",
+                                       user={"callmebot_username": "@my_name"})
+    res = channels.send_callmebot_call(ctx)
+    assert res.status == "sent" and pauses == [channels.CALLMEBOT_BUSY_WAIT_SEC] and not answers
+
+
 def test_unconfigured_channel_is_skipped(client):
     res = client.post("/api/settings/test/twilio_call").json()
     assert res["status"] == "skipped" and "TWILIO" in res["error"]

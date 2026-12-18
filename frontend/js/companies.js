@@ -49,15 +49,16 @@
   function row(s) {
     const q = s.quote;
     const dir = q ? fmt.dir(q.change) : "flat";
+    const badge = q ? App.badge(q.display_status, fmt.datetime(q.exchange_ts || q.fetched_at)) : '<span class="muted">—</span>';
     return `<tr>
       <td><a class="co-name" href="search.html?id=${s.id}">${esc(s.company_name)}</a>
         <span class="co-codes">${s.nse_symbol ? `<b>${esc(s.nse_symbol)}</b>` : ""}${s.bse_code ? ` BSE ${esc(s.bse_code)}` : ""}</span></td>
       <td class="hide-sm"><span class="sector-chip">${esc(s.sector || "Others")}</span></td>
-      <td class="r num">${q ? fmt.price(q.ltp) : "—"}</td>
+      <td class="r num">${q ? fmt.price(q.ltp) : "—"}${q ? `<span class="show-sm">${badge}</span>` : ""}</td>
       <td class="r">${q ? `<span class="chg ${dir}">${fmt.pct(q.pchange)}</span>` : "—"}</td>
       <td class="r num hide-sm">${q ? fmt.volume(q.volume) : "—"}</td>
       <td class="r num hide-sm">${fmt.mcap((q && q.market_cap_cr) || s.market_cap_cr)}</td>
-      <td>${q ? App.badge(q.display_status, fmt.datetime(q.exchange_ts || q.fetched_at)) : '<span class="muted">—</span>'}</td>
+      <td class="hide-sm">${badge}</td>
       <td class="r"><div class="row-actions">
         <a class="btn btn-sm btn-ghost btn-icon" href="alerts.html?stock=${s.id}" title="Create price alert" aria-label="Create price alert for ${esc(s.company_name)}"><i data-lucide="bell-plus"></i></a>
         <button class="btn btn-sm btn-ghost btn-icon" type="button" data-watch="${s.id}" title="Add to watchlist" aria-label="Add ${esc(s.company_name)} to watchlist"><i data-lucide="star"></i></button>

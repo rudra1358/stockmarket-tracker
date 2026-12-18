@@ -23,6 +23,8 @@ import logging
 import re
 import smtplib
 import ssl
+import threading
+import time
 from dataclasses import dataclass, field
 from email.header import Header
 from email.message import EmailMessage
@@ -96,6 +98,33 @@ def send_telegram(ctx: NotificationContext) -> ChannelResult:
 
 
 # ---------------------------------------------------------------- CallMeBot (Telegram voice call)
+# CallMeBot refuses a second call to the same user placed too soon after the
+# previous one ("ERROR: Two calls to the same user ... within ..."). Calls are
+# therefore placed one at a time, and a refused alert call waits and tries again.
+_CALLMEBOT_LOCK = threading.Lock()
+CALLMEBOT_BUSY_WAIT_SEC = 60      # pause before trying a refused call again
+CALLMEBOT_BUSY_RETRIES = 2        # so a refused alert call is retried for about 2 minutes
+
+
+def _callmebot_message(page: str) -> str:
+    """Readable text of CallMeBot's HTML answer.
+
+    The page carries a Google Analytics <script>; only removing the tags would
+    leave that code in front of the real message and push the message out of
+    the stored error text.
+    """
+    text = re.sub(r"(?is)<(script|style)\b.*?</\1\s*>", " ", page or "")
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(re.sub(r"\s+", " ", text)).strip()
+    m = re.search(r"\berror\b.*", text, re.IGNORECASE)
+    return m.group(0) if m else text
+
+
+def _callmebot_too_soon(msg: str) -> bool:
+    low = msg.lower()
+    return "two calls" in low or "too many" in low
+
+
 def send_callmebot_call(ctx: NotificationContext) -> ChannelResult:
     user = (ctx.user.get("callmebot_username") or "").strip()
     if not config.callmebot_enabled:
@@ -106,20 +135,30 @@ def send_callmebot_call(ctx: NotificationContext) -> ChannelResult:
         user = "@" + user
     lang = "en-IN-Standard-A" if ctx.prefs.get("voice_language", "en-IN") == "en-IN" else "hi-IN-Standard-A"
     params = {"source": "web", "user": user, "text": ctx.voice[:250], "lang": lang, "rpt": "2"}
-    try:
-        r = httpx.get("https://api.callmebot.com/start.php", params=params, timeout=40)
-    except httpx.HTTPError as e:
-        return ChannelResult("failed", error=f"network: {e}", retryable=True)
-    body = re.sub(r"<[^>]+>", " ", r.text or "")
-    body = html.unescape(re.sub(r"\s+", " ", body)).strip()
-    low = body.lower()
+    # A test answers at once; a real alert may wait for CallMeBot's limit to pass.
+    busy_retries = 0 if ctx.kind == "test" else CALLMEBOT_BUSY_RETRIES
+    with _CALLMEBOT_LOCK:  # one call at a time, so two alerts firing together don't collide
+        for attempt in range(busy_retries + 1):
+            try:
+                r = httpx.get("https://api.callmebot.com/start.php", params=params, timeout=40)
+            except httpx.HTTPError as e:
+                return ChannelResult("failed", error=f"network: {e}", retryable=True)
+            msg = _callmebot_message(r.text)
+            if _callmebot_too_soon(msg) and attempt < busy_retries:
+                log.info("CallMeBot is busy (%s) - trying again in %ss", msg[:80], CALLMEBOT_BUSY_WAIT_SEC)
+                time.sleep(CALLMEBOT_BUSY_WAIT_SEC)
+                continue
+            break
+    low = msg.lower()
     bad = ("not authorized", "not authorised", "error", "invalid", "blocked", "too many", "not found",
            "missing", "not allowed")
     if r.status_code != 200 or any(b in low for b in bad):
-        return ChannelResult("failed", error=f"CallMeBot HTTP {r.status_code}: {body[:200]}",
-                             retryable=r.status_code >= 500 or "too many" in low)
+        error = f"CallMeBot HTTP {r.status_code}: {msg[:200]}"
+        if _callmebot_too_soon(msg):
+            error += " (CallMeBot allows only one call to you at a time - wait a minute and try again)"
+        return ChannelResult("failed", error=error, retryable=r.status_code >= 500)
     # CallMeBot only tells us the call was queued, not that you answered it.
-    return ChannelResult("sent", provider_ref=body[:120] or "queued")
+    return ChannelResult("sent", provider_ref=msg[:120] or "queued")
 
 
 # ---------------------------------------------------------------- Twilio (real phone call)
@@ -200,7 +239,9 @@ def send_ntfy(ctx: NotificationContext) -> ChannelResult:
         return _missing("ntfy topic in Settings")
     # RFC 2047 keeps ₹ and emoji intact in an HTTP header (ntfy decodes it)
     headers = {"Title": Header(ctx.title or "Stock alert", "utf-8").encode(),
-               "Priority": "urgent" if ctx.kind != "test" else "high",
+               # Tests use the same priority as real alerts, so the phone plays the
+               # same alarm sound you set up in the ntfy app for urgent messages.
+               "Priority": "urgent",
                "Tags": "rotating_light,chart_with_upwards_trend"}
     if config.ntfy_token:
         headers["Authorization"] = f"Bearer {config.ntfy_token}"

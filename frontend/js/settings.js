@@ -37,7 +37,7 @@
         <div class="field span-2"><label for="s-ntfy">ntfy topic for phone push</label>
           <div style="display:flex;gap:8px"><input class="input" id="s-ntfy" value="${esc(S.ntfy_topic || "")}" placeholder="a long secret name">
           <button class="btn" type="button" id="ntfy-gen">Generate</button></div>
-          <p class="hint">Install the free ntfy app and subscribe to <span class="mono" id="ntfy-url">${esc(S.ntfy_server)}/${esc(S.ntfy_topic || "your-topic")}</span>. Urgent alerts can ring through Do Not Disturb. Anyone who knows the topic can read it, so keep it random.</p></div>
+          <p class="hint">Install the free ntfy app and subscribe to <span class="mono" id="ntfy-url">${esc(S.ntfy_server)}/${esc(S.ntfy_topic || "your-topic")}</span>. Alerts are sent as <b>urgent</b>, so they work with the screen locked. For a siren: in the ntfy app open the topic → Notification settings → pick an alarm sound for urgent messages, allow it to override Do Not Disturb, and turn on the app's option to keep alerting for the highest priority until you tap it. Anyone who knows the topic can read it, so keep it random.</p></div>
       </div></section>
 
       <section class="panel"><div class="panel-head"><h2>Alarm and defaults</h2></div><div class="panel-body alert-form">
